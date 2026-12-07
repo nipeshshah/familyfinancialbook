@@ -1,0 +1,108 @@
+{
+  "_readme": "Test database. Dates like -45d / +25d / -3h are relative to when the test DB is created or reset. A code's hours = the Premium time it adds (24 = referral reward, 720 = 30 days, 8760 = 1 year). Replace database.js with the Supabase version to go live.",
+  "config": {
+    "trial_days": 30,
+    "access_hours": 24,
+    "referral_required": false,
+    "app_url": ""
+  },
+  "campaign_codes": [
+    "LAUNCH2026"
+  ],
+  "users": [
+    {
+      "id": "u-asha",
+      "email": "asha.mehta@example.com",
+      "name": "Asha Mehta"
+    },
+    {
+      "id": "u-rohit",
+      "email": "rohit.verma@example.com",
+      "name": "Rohit Verma"
+    },
+    {
+      "id": "u-neha",
+      "email": "neha.kapoor@example.com",
+      "name": "Neha Kapoor"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "u-asha",
+      "email": "asha.mehta@example.com",
+      "full_name": "Asha Mehta",
+      "referral_code": "FFR-ASHA01",
+      "referred_by": null,
+      "first_login_at": "-45d",
+      "trial_ends_at": "-15d",
+      "access_until": "-9d"
+    },
+    {
+      "id": "u-neha",
+      "email": "neha.kapoor@example.com",
+      "full_name": "Neha Kapoor",
+      "referral_code": "FFR-NEHA02",
+      "referred_by": "u-asha",
+      "first_login_at": "-5d",
+      "trial_ends_at": "+25d",
+      "access_until": null
+    }
+  ],
+  "access_codes": [
+    {
+      "code": "AC-7K3M-92QX-41ZD",
+      "owner_id": "u-asha",
+      "state": "Not Used",
+      "source": "referral",
+      "referred_user_id": "u-neha",
+      "created_at": "-5d",
+      "used_at": null,
+      "used_by": null,
+      "hours": 24
+    },
+    {
+      "code": "AC-5H8P-11WN-00BC",
+      "owner_id": "u-asha",
+      "state": "Used",
+      "source": "referral",
+      "referred_user_id": null,
+      "created_at": "-12d",
+      "used_at": "-10d",
+      "used_by": "u-asha",
+      "hours": 24
+    },
+    {
+      "code": "AC-FREE-0000-0001",
+      "owner_id": null,
+      "state": "Not Used",
+      "source": "admin",
+      "referred_user_id": null,
+      "created_at": "-1d",
+      "used_at": null,
+      "used_by": null,
+      "hours": 24
+    },
+    {
+      "code": "AC-PREM-30D0-0001",
+      "owner_id": null,
+      "state": "Not Used",
+      "source": "purchase",
+      "hours": 720,
+      "referred_user_id": null,
+      "created_at": "-1d",
+      "used_at": null,
+      "used_by": null
+    },
+    {
+      "code": "AC-PREM-1YR0-0001",
+      "owner_id": null,
+      "state": "Not Used",
+      "source": "purchase",
+      "hours": 8760,
+      "referred_user_id": null,
+      "created_at": "-1d",
+      "used_at": null,
+      "used_by": null
+    }
+  ]
+}
